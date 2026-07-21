@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Contract {
+  id            String   @id @default(cuid())
+  title         String
+  counterparty  String?
+  category      String?
+  tags          String? // comma-separated list, e.g. "vendor,software,annual"
+  status        String   @default("active") // active, expired, terminated, draft
+
+  startDate     DateTime?
+  endDate       DateTime?
+  renewalDate   DateTime?
+  noticeDays    Int? // how many days before endDate notice of non-renewal is due
+  autoRenew     Boolean  @default(false)
+
+  value         Float?
+  currency      String?  @default("USD")
+  notes         String?
+
+  fileName      String?
+  filePath      String?
+  fileType      String?
+  extractedText String? // full text pulled from the uploaded document, used for search
+  aiExtracted   Boolean @default(false)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([endDate])
+  @@index([renewalDate])
+  @@index([status])
+}
