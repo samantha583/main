@@ -43,11 +43,7 @@ next-env.d.ts
 
 /src/generated/prisma
 
-# database
-/dev.db
-/dev.db-journal
-
-# uploaded contract files
+# uploaded contract files (local dev fallback only; production uses Vercel Blob)
 /data/uploads/*
 !/data/uploads/.gitkeep
 

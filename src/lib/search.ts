@@ -12,12 +12,12 @@ export function buildSearchWhere(query: string): Prisma.ContractWhereInput {
 
   return {
     OR: [
-      { title: { contains: q } },
-      { counterparty: { contains: q } },
-      { category: { contains: q } },
-      { tags: { contains: q } },
-      { notes: { contains: q } },
-      { extractedText: { contains: q } },
+      { title: { contains: q, mode: "insensitive" } },
+      { counterparty: { contains: q, mode: "insensitive" } },
+      { category: { contains: q, mode: "insensitive" } },
+      { tags: { contains: q, mode: "insensitive" } },
+      { notes: { contains: q, mode: "insensitive" } },
+      { extractedText: { contains: q, mode: "insensitive" } },
     ],
   };
 }
